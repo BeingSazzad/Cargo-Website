@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/HeroSection.tsx"
+        ],
+        "createdAt": "2026-12-01T07:34:36.784Z",
+        "reason": "figma design spec: node 13:5346 specifies CARGOVO display text with vertical white-to-transparent gradient"
+      }
+    ]
+  }
+}

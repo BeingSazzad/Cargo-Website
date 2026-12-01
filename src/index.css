@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Stack Sans Notch", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-anton: "Anton", sans-serif;
+  --font-montserrat: "Montserrat", sans-serif;
+
+  --color-brand-orange: #f25c05;
+  --color-brand-orange-dark: #d94e00;
+  --color-brand-dark: #141414;
+  --color-surface-soft: #f5f5f5;
+  --color-slate-body: #454545;
+  --color-muted-gray: #6f6f6f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "DM Sans", sans-serif;
+    color: #141414;
+    background-color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
