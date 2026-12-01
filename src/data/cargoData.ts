@@ -1,20 +1,20 @@
-import aboutAvatar1Img from '../assets/about-avatar-1.png';
-import aboutAvatar2Img from '../assets/about-avatar-2.png';
 import aboutPortTruckImg from '../assets/about-port-truck.jpg';
 import aboutWarehouseImg from '../assets/about-warehouse.jpg';
 import avatarElenaImg from '../assets/avatar-elena.jpg';
 import blog1Img from '../assets/blog-1.jpg';
-import blog2Img from '../assets/blog-2.jpg';
+import blog2Img from '../assets/blog-2.png';
 import logo1Img from '../assets/logo-1.png';
 import logo2Img from '../assets/logo-2.png';
 import logo3Img from '../assets/logo-3.png';
 import logo4Img from '../assets/logo-4.png';
 import logo5Img from '../assets/logo-5.png';
 import serviceTruckImg from '../assets/service-truck.png';
-import testimonialAvatarImg from '../assets/testimonial-avatar.png';
 import testimonialSlide1Img from '../assets/testimonial-slide-1.jpg';
 import testimonialSlide2Img from '../assets/testimonial-slide-2.jpg';
 import testimonialSlide3Img from '../assets/testimonial-slide-3.jpg';
+import trustedClient1Img from '../assets/trusted-client-1.png';
+import trustedClient2Img from '../assets/trusted-client-2.png';
+import trustedClient3Img from '../assets/trusted-client-3.png';
 import whyChoosePortImg from '../assets/why-choose-port.jpg';
 import whyIcon1Svg from '../assets/why-icon-1.svg';
 import whyIcon2Svg from '../assets/why-icon-2.svg';
@@ -177,7 +177,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Laura Chapter',
     role: 'Operations Lead',
     rating: '5.0',
-    avatar: testimonialAvatarImg,
+    avatar: trustedClient1Img,
     image: testimonialSlide1Img,
   },
   {
@@ -188,7 +188,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Marcus Brooks',
     role: 'Import Manager',
     rating: '4.8',
-    avatar: aboutAvatar2Img,
+    avatar: trustedClient2Img,
     image: testimonialSlide2Img,
   },
   {
@@ -210,7 +210,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'David Okafor',
     role: 'Warehouse Lead',
     rating: '4.8',
-    avatar: aboutAvatar1Img,
+    avatar: trustedClient3Img,
     image: testimonialSlide1Img,
   },
 ];

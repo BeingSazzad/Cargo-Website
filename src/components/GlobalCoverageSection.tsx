@@ -110,21 +110,53 @@ const SHIPPING_HUBS: HubLocation[] = [
   },
 ];
 
+const TRADE_ROUTES: readonly [string, string][] = [
+  ['los-angeles', 'north-atlantic'],
+  ['north-atlantic', 'sao-paulo'],
+  ['north-atlantic', 'london'],
+  ['london', 'frankfurt'],
+  ['london', 'durban'],
+  ['frankfurt', 'dubai'],
+  ['durban', 'dubai'],
+  ['dubai', 'singapore'],
+  ['singapore', 'tokyo'],
+  ['singapore', 'sydney'],
+];
+
+function buildCurvedRoutePath(from: HubLocation, to: HubLocation) {
+  const x1 = (from.xPercent / 100) * 1078;
+  const y1 = (from.yPercent / 100) * 595;
+  const x2 = (to.xPercent / 100) * 1078;
+  const y2 = (to.yPercent / 100) * 595;
+
+  const mx = (x1 + x2) / 2;
+  const my = (y1 + y2) / 2;
+  const distance = Math.hypot(x2 - x1, y2 - y1);
+  const arcLift = Math.min(Math.max(distance * 0.18, 16), 72);
+
+  return `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${(my - arcLift).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+
 export function GlobalCoverageSection() {
   const [activeHubId, setActiveHubId] = useState<string>('london');
   const activeHub =
     SHIPPING_HUBS.find((hub) => hub.id === activeHubId) ?? SHIPPING_HUBS[3];
+  const connectedHubIds = new Set(
+    TRADE_ROUTES.flatMap(([fromId, toId]) =>
+      fromId === activeHub.id ? [toId] : toId === activeHub.id ? [fromId] : [],
+    ),
+  );
 
   return (
     <section
       id="coverage"
-      className="relative w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[76px] lg:py-[104px]"
+      className="relative w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[72px] lg:py-[96px]"
     >
       <div className="flex flex-col items-center">
         {/* Centered Header */}
-        <div className="flex flex-col items-center text-center gap-[16px] mb-[40px] lg:mb-[52px]">
+        <div className="flex flex-col items-center text-center gap-[20px] mb-[40px] lg:mb-[52px]">
           <SectionBadge label="GLOBAL LOGISTICS" centered />
-          <h2 className="font-display text-[44px] sm:text-[54px] lg:text-[64px] leading-none tracking-[-0.02em] text-[#141414] max-w-[700px]">
+          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414] max-w-[700px]">
             Worldwide Shipping
             <br />
             Coverage
@@ -139,9 +171,55 @@ export function GlobalCoverageSection() {
             className="w-full h-full object-contain select-none pointer-events-none"
           />
 
+          {/* Subtle Curved Shipping Corridors & Active Route Highlight */}
+          <svg
+            viewBox="0 0 1078 595"
+            fill="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 w-full h-full z-[1]"
+          >
+            {TRADE_ROUTES.map(([fromId, toId]) => {
+              const fromHub = SHIPPING_HUBS.find((h) => h.id === fromId);
+              const toHub = SHIPPING_HUBS.find((h) => h.id === toId);
+              if (!fromHub || !toHub) return null;
+
+              const pathD = buildCurvedRoutePath(fromHub, toHub);
+              const isConnectedRoute =
+                fromId === activeHub.id || toId === activeHub.id;
+
+              return (
+                <g key={`${fromId}-${toId}`}>
+                  <path
+                    d={pathD}
+                    stroke={
+                      isConnectedRoute
+                        ? 'rgba(242, 92, 5, 0.25)'
+                        : 'rgba(20, 20, 20, 0.14)'
+                    }
+                    strokeWidth={isConnectedRoute ? 2.2 : 1.25}
+                    strokeDasharray={isConnectedRoute ? undefined : '3 5'}
+                    strokeLinecap="round"
+                    className="transition-all duration-300"
+                  />
+                  {isConnectedRoute && (
+                    <path
+                      d={pathD}
+                      stroke="#F25C05"
+                      strokeWidth={2}
+                      strokeDasharray="6 6"
+                      strokeLinecap="round"
+                      className="animate-route-flow"
+                    />
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+
           {/* Interactive Hub Pins */}
           {SHIPPING_HUBS.map((hub) => {
             const isActive = hub.id === activeHub.id;
+            const isConnected = connectedHubIds.has(hub.id);
             return (
               <button
                 key={hub.id}
@@ -152,8 +230,14 @@ export function GlobalCoverageSection() {
                 style={{ left: `${hub.xPercent}%`, top: `${hub.yPercent}%` }}
                 className="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none z-10"
               >
+                {isConnected && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -m-1.5 rounded-full bg-[#F25C05]/20 pointer-events-none"
+                  />
+                )}
                 <span
-                  className={`flex items-center justify-center rounded-full transition-transform duration-200 ${
+                  className={`relative flex items-center justify-center rounded-full transition-transform duration-200 ${
                     isActive
                       ? 'size-[22px] sm:size-[26px] bg-[#141414] scale-115 shadow-md'
                       : 'size-[16px] sm:size-[20px] bg-[#141414] group-hover:scale-115'

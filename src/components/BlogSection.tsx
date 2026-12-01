@@ -11,16 +11,16 @@ export function BlogSection({ onSelectPost }: BlogSectionProps) {
   return (
     <section
       id="blog"
-      className="w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 pt-[68px] lg:pt-[84px] pb-[72px] lg:pb-[96px]"
+      className="w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[72px] lg:py-[96px]"
     >
       <div className="flex flex-col gap-[40px]">
         {/* Centered Header */}
-        <div className="flex flex-col items-center text-center gap-[16px]">
+        <div className="flex flex-col items-center text-center gap-[20px]">
           <SectionBadge label="BLOG" centered />
-          <h2 className="font-display text-[44px] sm:text-[54px] lg:text-[64px] leading-none tracking-[-0.02em] text-[#141414] max-w-[680px]">
-            Simple guides
+          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414] max-w-[740px]">
+            Simple Guides For
             <br />
-            for shippers.
+            Shippers
           </h2>
         </div>
 
@@ -57,7 +57,7 @@ export function BlogSection({ onSelectPost }: BlogSectionProps) {
                   </span>
                 </div>
 
-                <h3 className="font-display text-[26px] leading-none tracking-[-0.02em] text-[#141414]">
+                <h3 className="font-display text-[24px] leading-[30px] tracking-[-0.02em] text-[#141414]">
                   {post.title}
                 </h3>
 

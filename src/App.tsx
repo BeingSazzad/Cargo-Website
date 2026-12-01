@@ -31,11 +31,11 @@ export function App() {
         <ServicesSection onPlayVideo={() => setVideoOpen(true)} />
         <WhyChooseUsSection />
         <GlobalCoverageSection />
-        <HowItWorksSection />
+        <HowItWorksSection onOpenQuote={() => setQuoteOpen(true)} />
         <TestimonialSection />
         <FaqSection />
         <BlogSection onSelectPost={(post) => setSelectedPost(post)} />
-        <PreFooterCta onOpenQuote={() => setQuoteOpen(true)} />
+        <PreFooterCta />
       </main>
 
       <Footer onOpenQuote={() => setQuoteOpen(true)} />

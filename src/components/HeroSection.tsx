@@ -1,8 +1,5 @@
 import { useState } from 'react';
-import aboutAvatar1 from '../assets/about-avatar-1.png';
-import aboutAvatar2 from '../assets/about-avatar-2.png';
-import heroCardThumb from '../assets/hero-card-thumb.jpg';
-import testimonialAvatar from '../assets/testimonial-avatar.png';
+import heroMainImg from '../assets/Hero image.png';
 import testimonialSlide3 from '../assets/testimonial-slide-3.jpg';
 import { ActionButton } from './ActionButton';
 import { BrandLogo } from './BrandLogo';
@@ -26,21 +23,21 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
   return (
     <section id="home" className="w-full px-3 sm:px-5 pt-3 sm:pt-4 pb-3 sm:pb-4">
       <div className="relative max-w-[1865px] mx-auto rounded-[24px] overflow-hidden min-h-[640px] sm:min-h-[calc(100svh-32px)] flex flex-col justify-between bg-[#141414]">
-        {/* Background Photo: Golden-hour port with orange cranes & container vessel */}
+        {/* Background Photo: Sea vessel, cargo plane & port truck under orange cranes */}
         <img
-          src={heroCardThumb}
-          alt="Cargo ship docked under orange port cranes at golden hour"
+          src={heroMainImg}
+          alt="Container ship, freight plane, and port truck at golden-hour terminal with orange cranes"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
         />
 
-        {/* Charcoal + Warm Contrast Scrims Matching Nexport Palette */}
+        {/* Charcoal Contrast Scrims for Navbar & Headline Legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#141414]/88 via-[#141414]/50 to-[#141414]/20 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-[#141414]/82 via-[#141414]/38 to-transparent pointer-events-none"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#141414]/58 via-transparent to-[#141414]/78 pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-b from-[#141414]/65 via-transparent to-[#141414]/72 pointer-events-none"
         />
 
         {/* Integrated Top Navbar Inside Hero */}
@@ -74,36 +71,11 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
               ))}
             </nav>
 
-            {/* Right Dual CTA Pair + Mobile Toggle */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <a
-                href="#footer-contact"
-                className="hidden sm:inline-flex items-center justify-center bg-white text-[#141414] hover:bg-[#F5F5F5] rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors shadow-sm"
-              >
-                Contact Us
-              </a>
-
-              <button
-                type="button"
-                onClick={onOpenQuote}
-                className="hidden sm:inline-flex items-center gap-2 bg-[#F25C05] hover:bg-[#D94E00] text-white rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors cursor-pointer shadow-md"
-              >
-                <span>Get a Quote</span>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
+            {/* Right Design-System Action Button + Mobile Toggle */}
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:block">
+                <ActionButton label="Contact Us" href="#footer-contact" />
+              </div>
 
               <button
                 type="button"
@@ -173,50 +145,24 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
           )}
         </header>
 
-        {/* Middle Hero Content: Staggered 2-Line Headline + Rating Pill */}
+        {/* Middle Hero Content: Staggered 2-Line Headline */}
         <div className="relative z-20 max-w-[1300px] w-full mx-auto px-5 sm:px-8 xl:px-0 py-[28px] lg:py-0">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="flex flex-col flex-1 max-w-[820px]">
-              <h1 className="font-display text-[clamp(52px,9.2vw,132px)] leading-[0.88] tracking-[-0.03em] uppercase">
-                <span className="block text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.45)]">
-                  GLOBAL
-                </span>
-                <span className="block text-[#FF7E2E] ml-[12%] sm:ml-[22%] lg:ml-[26%] drop-shadow-[0_6px_26px_rgba(0,0,0,0.45)]">
-                  CARGO
-                </span>
-              </h1>
-            </div>
-
-            {/* Right Rating Pill */}
-            <div className="inline-flex items-center gap-2.5 bg-white/15 backdrop-blur-md border border-white/25 rounded-full pl-2 pr-3 py-1.5 w-fit self-start lg:self-center">
-              <div className="flex items-center">
-                <img
-                  src={aboutAvatar1}
-                  alt="Client"
-                  className="size-[30px] rounded-full object-cover border-2 border-white/80"
-                />
-                <img
-                  src={aboutAvatar2}
-                  alt="Client"
-                  className="size-[30px] rounded-full object-cover border-2 border-white/80 -ml-2"
-                />
-                <img
-                  src={testimonialAvatar}
-                  alt="Client"
-                  className="size-[30px] rounded-full object-cover border-2 border-white/80 -ml-2"
-                />
-              </div>
-              <span className="bg-white text-[#141414] rounded-full px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap">
-                4.8/5 Client Rating
+          <div className="flex flex-col max-w-[820px]">
+            <h1 className="font-display text-[clamp(52px,9.2vw,132px)] leading-[0.88] tracking-[-0.03em] uppercase">
+              <span className="block text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.45)]">
+                GLOBAL
               </span>
-            </div>
+              <span className="block text-[#FF7E2E] ml-[12%] sm:ml-[22%] lg:ml-[26%] drop-shadow-[0_6px_26px_rgba(0,0,0,0.45)]">
+                CARGO
+              </span>
+            </h1>
           </div>
         </div>
 
         {/* Bottom Foreground Row: Copy + CTA Left, Glass Delivery Card Right */}
         <div className="relative z-30 max-w-[1300px] w-full mx-auto px-5 sm:px-8 xl:px-0 pb-[28px] sm:pb-[40px]">
           <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-[24px]">
-            {/* Left Copy & Action Button */}
+            {/* Left Copy & Primary Action Button */}
             <div className="flex flex-col gap-[18px] max-w-[420px]">
               <p className="text-[15.5px] leading-[24px] text-white/90">
                 We ship your goods by sea, air, and road. Clear prices, customs
@@ -224,13 +170,13 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
               </p>
 
               <div>
-                <ActionButton label="Get Shipping Price" onClick={onOpenQuote} />
+                <ActionButton label="Get a Quote" onClick={onOpenQuote} />
               </div>
             </div>
 
             {/* Right Translucent Feature Card */}
-            <div className="w-full sm:w-[430px] bg-[#141414]/55 backdrop-blur-md border border-white/20 rounded-[20px] p-3.5 flex flex-col sm:flex-row items-stretch gap-4 shadow-2xl">
-              <div className="relative w-full sm:w-[150px] h-[135px] sm:h-auto min-h-[122px] rounded-[14px] overflow-hidden shrink-0 group">
+            <div className="w-full sm:w-[410px] bg-[#141414]/55 backdrop-blur-md border border-white/20 rounded-[20px] p-3.5 flex flex-col sm:flex-row items-stretch gap-4 shadow-2xl">
+              <div className="relative w-full sm:w-[146px] h-[135px] sm:h-auto min-h-[116px] rounded-[14px] overflow-hidden shrink-0 group">
                 <img
                   src={testimonialSlide3}
                   alt="Cargo aircraft loading freight pallets at twilight"
@@ -257,9 +203,9 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
                 </button>
               </div>
 
-              <div className="flex-1 flex flex-col justify-between gap-3 py-0.5">
+              <div className="flex-1 flex flex-col justify-between gap-2.5 py-1">
                 <div>
-                  <h2 className="font-display text-[22px] leading-none tracking-[-0.02em] text-white mb-2">
+                  <h2 className="font-display text-[21px] leading-none tracking-[-0.02em] text-white mb-2">
                     Fast Delivery
                   </h2>
                   <p className="text-[13.5px] leading-[19px] text-white/80">
@@ -268,9 +214,13 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
                   </p>
                 </div>
 
-                <div>
-                  <ActionButton label="Get Started" href="#how-it-works" />
-                </div>
+                <a
+                  href="#how-it-works"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#FF7E2E] hover:text-white transition-colors w-fit"
+                >
+                  <span>See how it works</span>
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import starFillSvg from '../assets/star-fill.svg';
-import testimonialSlide1 from '../assets/testimonial-slide-1.jpg';
+import testimonialCenter from '../assets/testimonial-center.jpg';
 import { TESTIMONIALS, type TestimonialItem } from '../data/cargoData';
 import { SectionBadge } from './SectionBadge';
 
@@ -34,11 +34,11 @@ function ReviewCard({ item }: { item: TestimonialItem }) {
             alt={item.name}
             width={42}
             height={42}
-            className="size-[42px] rounded-full object-cover shrink-0 border border-[#141414]/10 shadow-2xs"
+            className="size-[42px] rounded-full object-cover object-top shrink-0 border border-[#141414]/10 shadow-2xs"
           />
 
           <div className="min-w-0">
-            <p className="font-display text-[17px] leading-tight tracking-[-0.01em] text-[#141414] truncate">
+            <p className="font-display text-[17px] leading-tight tracking-[-0.02em] text-[#141414] truncate">
               {item.name}
             </p>
             <p className="text-[13px] leading-snug text-[#6F6F6F] truncate">
@@ -47,16 +47,21 @@ function ReviewCard({ item }: { item: TestimonialItem }) {
           </div>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 bg-[#F5F5F5] border border-[#141414]/8 rounded-full px-3 py-1 text-[13px] font-semibold text-[#141414] shrink-0">
-          <img
-            src={starFillSvg}
-            alt=""
-            width={13}
-            height={13}
-            className="size-[13px]"
-          />
-          {item.rating}
-        </span>
+        <div
+          aria-label={`${item.rating} out of 5 stars`}
+          className="inline-flex items-center gap-1 shrink-0"
+        >
+          {Array.from({ length: 5 }).map((_, starIndex) => (
+            <img
+              key={starIndex}
+              src={starFillSvg}
+              alt=""
+              width={14}
+              height={14}
+              className="size-[14px]"
+            />
+          ))}
+        </div>
       </div>
     </article>
   );
@@ -69,13 +74,13 @@ export function TestimonialSection() {
   return (
     <section
       id="testimonial"
-      className="w-full bg-[#F6F5F3] border-y border-[#141414]/5 py-[76px] lg:py-[104px]"
+      className="w-full bg-[#F6F5F3] border-y border-[#141414]/5 py-[80px] lg:py-[120px]"
     >
       <div className="max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col gap-[40px] lg:gap-[48px]">
         {/* Centered Header */}
-        <div className="flex flex-col items-center text-center gap-[18px]">
+        <div className="flex flex-col items-center text-center gap-[20px]">
           <SectionBadge label="TESTIMONIAL" centered />
-          <h2 className="font-display text-[44px] sm:text-[54px] lg:text-[64px] leading-none tracking-[-0.02em] text-[#141414]">
+          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414]">
             What Customers Say
           </h2>
         </div>
@@ -90,21 +95,17 @@ export function TestimonialSection() {
           </div>
 
             {/* Center Focal Card Wrapper */}
-          <div className="lg:col-span-4 relative rounded-[24px] overflow-hidden min-h-[420px] lg:min-h-full bg-[#F25C05] shadow-lg group">
+          <div className="lg:col-span-4 relative rounded-[24px] overflow-hidden min-h-[420px] lg:min-h-full bg-[#141414] shadow-lg group">
             <img
-              src={testimonialSlide1}
-              alt="Courier handing a boxed shipment to a business client"
-              className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
+              src={testimonialCenter}
+              alt="Port operations supervisor shaking hands with a logistics client near shipping containers"
+              className="w-full h-full object-cover object-[50%_22%] group-hover:scale-105 transition-transform duration-500"
             />
 
-            {/* Brand Orange Top Edge Tint + Deep Charcoal Bottom Rating Scrim */}
+            {/* Deep Charcoal Bottom Rating Scrim */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#F25C05]/25 via-transparent to-transparent"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#141414] via-[#141414]/88 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-[#141414] via-[#141414]/82 to-transparent"
             />
 
             {/* Bottom Rating Summary */}

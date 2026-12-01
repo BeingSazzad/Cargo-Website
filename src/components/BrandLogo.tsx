@@ -56,21 +56,12 @@ export function BrandLogo({ variant = 'dark', size = 'sm' }: BrandLogoProps) {
       </svg>
 
       {/* Wordmark */}
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-display tracking-[2px] ${
-            isLarge ? 'text-[46px] sm:text-[52px]' : 'text-[34px] sm:text-[38px]'
-          } leading-[0.9] ${isLight ? 'text-white' : 'text-[#141414]'}`}
-        >
-          NEXPORT<span className="text-[#F25C05]">.</span>
-        </span>
-        <span
-          className={`font-sans uppercase font-semibold tracking-[0.26em] ${
-            isLarge ? 'text-[11px] mt-1' : 'text-[9px] mt-0.5'
-          } ${isLight ? 'text-white/70' : 'text-[#6F6F6F]'}`}
-        >
-          Global Freight
-        </span>
+      <span
+        className={`font-display tracking-[2px] ${
+          isLarge ? 'text-[46px] sm:text-[52px]' : 'text-[34px] sm:text-[38px]'
+        } leading-[0.9] ${isLight ? 'text-white' : 'text-[#141414]'}`}
+      >
+        NEXPORT<span className="text-[#F25C05]">.</span>
       </span>
     </span>
   );

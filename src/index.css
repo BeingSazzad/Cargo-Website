@@ -28,7 +28,7 @@
   }
 }
 
-@layer utilities {
+@layer components {
   .font-display {
     font-family: var(--font-display);
     font-weight: 600;
@@ -52,4 +52,23 @@
 
 .animate-marquee:hover {
   animation-play-state: paused;
+}
+
+@keyframes route-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-route-flow {
+  animation: route-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-flow {
+    animation: none;
+  }
 }

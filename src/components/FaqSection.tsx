@@ -11,18 +11,18 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[80px] lg:py-[108px]"
+      className="w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[72px] lg:py-[96px]"
     >
       <div className="flex flex-col lg:flex-row items-start justify-between gap-[40px] lg:gap-[64px]">
         {/* Left Column: Badge + Headline + View More Toggle */}
-        <div className="w-full lg:w-[450px] shrink-0 flex flex-col items-start gap-[20px]">
+        <div className="w-full lg:w-[500px] shrink-0 flex flex-col items-start gap-[20px]">
           <SectionBadge label="FAQS" />
-          <h2 className="font-display text-[42px] sm:text-[50px] lg:text-[56px] leading-none tracking-[-0.02em] text-[#141414]">
+          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414]">
             Got Questions?
             <br />
             Quick Answers
           </h2>
-          <p className="text-[16px] leading-[25px] text-[#454545] max-w-[380px]">
+          <p className="text-[16px] leading-[24px] text-[#454545] max-w-[380px]">
             Everything you need to know about shipping routes, customs papers,
             and delivery schedules.
           </p>
