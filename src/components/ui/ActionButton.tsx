@@ -1,6 +1,9 @@
+import { Link } from 'react-router-dom';
+
 interface ActionButtonProps {
   label: string;
   href?: string;
+  to?: string;
   onClick?: () => void;
   type?: 'button' | 'submit';
   className?: string;
@@ -9,6 +12,7 @@ interface ActionButtonProps {
 export function ActionButton({
   label,
   href,
+  to,
   onClick,
   type = 'button',
   className = '',
@@ -45,6 +49,14 @@ export function ActionButton({
       </span>
     </>
   );
+
+  if (to) {
+    return (
+      <Link to={to} className={baseClasses}>
+        {innerContent}
+      </Link>
+    );
+  }
 
   if (href) {
     return (

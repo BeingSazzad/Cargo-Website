@@ -1,10 +1,10 @@
-import trustedClient1 from '../assets/trusted-client-1.png';
-import trustedClient2 from '../assets/trusted-client-2.png';
-import trustedClient3 from '../assets/trusted-client-3.png';
-import whyChooseDock from '../assets/why-choose-dock.png';
-import whyChooseRoutes from '../assets/why-choose-routes.png';
-import whyChooseShip from '../assets/why-choose-ship.png';
-import { SectionBadge } from './SectionBadge';
+import trustedClient1 from '../../../assets/trusted-client-1.png';
+import trustedClient2 from '../../../assets/trusted-client-2.png';
+import trustedClient3 from '../../../assets/trusted-client-3.png';
+import whyChooseDock from '../../../assets/why-choose-dock.png';
+import whyChooseRoutes from '../../../assets/why-choose-routes.png';
+import whyChooseShip from '../../../assets/why-choose-ship.png';
+import { SectionHeader } from '../../ui/SectionHeader';
 
 export function WhyChooseUsSection() {
   return (
@@ -15,14 +15,16 @@ export function WhyChooseUsSection() {
       <div className="flex flex-col gap-[32px] lg:gap-[42px]">
         {/* Top Split Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="flex flex-col items-start gap-[20px]">
-            <SectionBadge label="WHY CHOOSE US" />
-            <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414]">
-              Why Shippers
-              <br />
-              Choose Nexport
-            </h2>
-          </div>
+          <SectionHeader
+            badge="WHY CHOOSE US"
+            title={
+              <>
+                Why Shippers
+                <br />
+                Choose Nexport
+              </>
+            }
+          />
 
           <p className="text-[16px] leading-[24px] text-[#454545] max-w-[390px] lg:pb-1">
             A dedicated shipping partner built for steady schedules, clear

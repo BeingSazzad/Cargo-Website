@@ -1,126 +1,22 @@
-import { useState } from 'react';
-import aboutPortTruck from '../assets/about-port-truck.jpg';
-import aboutWarehouse from '../assets/about-warehouse.jpg';
-import heroCardThumb from '../assets/hero-card-thumb.jpg';
-import testimonialSlide2 from '../assets/testimonial-slide-2.jpg';
-import testimonialSlide3 from '../assets/testimonial-slide-3.jpg';
-import worldMapSvg from '../assets/world-map.svg';
-import { SectionBadge } from './SectionBadge';
+import worldMapSvg from '../../assets/world-map.svg';
+import { PageLayout } from '../../components/layout/PageLayout';
+import { PageHero } from '../../components/shared/PageHero';
+import { ActionButton } from '../../components/ui/ActionButton';
+import { SHIPPING_HUBS, TRADE_ROUTES } from '../../Mockdata';
+import { useAppDispatch, useAppSelector } from '../../redux/hooks';
+import {
+  setActiveHubId,
+  setHubRegionFilter,
+  setQuoteOpen,
+} from '../../redux/slices/cargoSlice';
+import type { HubLocation, HubRegion } from '../../types/cargo';
 
-interface HubLocation {
-  id: string;
-  city: string;
-  hubName: string;
-  detail: string;
-  xPercent: number;
-  yPercent: number;
-  image: string;
-}
-
-const SHIPPING_HUBS: HubLocation[] = [
-  {
-    id: 'los-angeles',
-    city: 'Los Angeles',
-    hubName: 'US West Coast Port',
-    detail: 'Sea containers & road trucks',
-    xPercent: 14,
-    yPercent: 40,
-    image: aboutPortTruck,
-  },
-  {
-    id: 'north-atlantic',
-    city: 'New York',
-    hubName: 'East Coast Hub',
-    detail: 'Daily air & ocean routes',
-    xPercent: 28,
-    yPercent: 34,
-    image: testimonialSlide3,
-  },
-  {
-    id: 'sao-paulo',
-    city: 'São Paulo',
-    hubName: 'South America Hub',
-    detail: 'Port clearance & delivery',
-    xPercent: 31,
-    yPercent: 75,
-    image: heroCardThumb,
-  },
-  {
-    id: 'london',
-    city: 'London',
-    hubName: 'London Gateway Port',
-    detail: 'UK & Europe sea hub',
-    xPercent: 52.5,
-    yPercent: 38,
-    image: heroCardThumb,
-  },
-  {
-    id: 'durban',
-    city: 'Durban',
-    hubName: 'Southern Africa Port',
-    detail: 'Weekly container sailings',
-    xPercent: 50,
-    yPercent: 64,
-    image: testimonialSlide2,
-  },
-  {
-    id: 'frankfurt',
-    city: 'Frankfurt',
-    hubName: 'Central Europe Hub',
-    detail: 'Fast air & rail links',
-    xPercent: 56,
-    yPercent: 31,
-    image: aboutWarehouse,
-  },
-  {
-    id: 'dubai',
-    city: 'Dubai',
-    hubName: 'Middle East & Asia Hub',
-    detail: 'Sea-to-air cargo transfers',
-    xPercent: 64,
-    yPercent: 48,
-    image: testimonialSlide2,
-  },
-  {
-    id: 'singapore',
-    city: 'Singapore',
-    hubName: 'Asia-Pacific HQ',
-    detail: 'Main port & dispatch desk',
-    xPercent: 74,
-    yPercent: 57,
-    image: aboutPortTruck,
-  },
-  {
-    id: 'tokyo',
-    city: 'Tokyo',
-    hubName: 'East Asia Terminal',
-    detail: 'Express port & air service',
-    xPercent: 78.5,
-    yPercent: 34,
-    image: testimonialSlide3,
-  },
-  {
-    id: 'sydney',
-    city: 'Sydney',
-    hubName: 'Australia Port Hub',
-    detail: 'Direct Pacific sea routes',
-    xPercent: 80,
-    yPercent: 80,
-    image: aboutPortTruck,
-  },
-];
-
-const TRADE_ROUTES: readonly [string, string][] = [
-  ['los-angeles', 'north-atlantic'],
-  ['north-atlantic', 'sao-paulo'],
-  ['north-atlantic', 'london'],
-  ['london', 'frankfurt'],
-  ['london', 'durban'],
-  ['frankfurt', 'dubai'],
-  ['durban', 'dubai'],
-  ['dubai', 'singapore'],
-  ['singapore', 'tokyo'],
-  ['singapore', 'sydney'],
+const REGION_TABS: HubRegion[] = [
+  'All',
+  'Americas',
+  'Europe & Africa',
+  'Middle East & Asia',
+  'Oceania',
 ];
 
 function buildCurvedRoutePath(from: HubLocation, to: HubLocation) {
@@ -137,8 +33,12 @@ function buildCurvedRoutePath(from: HubLocation, to: HubLocation) {
   return `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${mx.toFixed(1)} ${(my - arcLift).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
 }
 
-export function GlobalCoverageSection() {
-  const [activeHubId, setActiveHubId] = useState<string>('london');
+export function CoveragePage() {
+  const dispatch = useAppDispatch();
+  const { activeHubId, hubRegionFilter } = useAppSelector(
+    (state) => state.cargo,
+  );
+
   const activeHub =
     SHIPPING_HUBS.find((hub) => hub.id === activeHubId) ?? SHIPPING_HUBS[3];
   const connectedHubIds = new Set(
@@ -147,23 +47,33 @@ export function GlobalCoverageSection() {
     ),
   );
 
+  const visibleHubs =
+    hubRegionFilter === 'All'
+      ? SHIPPING_HUBS
+      : SHIPPING_HUBS.filter((hub) => hub.region === hubRegionFilter);
+
   return (
-    <section
-      id="coverage"
-      className="relative w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[72px] lg:py-[96px]"
-    >
-      <div className="flex flex-col items-center">
-        {/* Centered Header */}
-        <div className="flex flex-col items-center text-center gap-[20px] mb-[40px] lg:mb-[52px]">
-          <SectionBadge label="GLOBAL LOGISTICS" centered />
-          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414] max-w-[700px]">
+    <PageLayout>
+      <PageHero
+        badge="GLOBAL LOGISTICS"
+        title={
+          <>
             Worldwide Shipping
             <br />
             Coverage
-          </h2>
-        </div>
+          </>
+        }
+        description="Select a port hub on the map or table below to inspect active ocean lanes, air transfer corridors, and local delivery windows."
+        action={
+          <ActionButton
+            label="Check Route Price"
+            onClick={() => dispatch(setQuoteOpen(true))}
+          />
+        }
+      />
 
-        {/* Interactive World Map */}
+      {/* Clean Interactive Map Stage */}
+      <section className="w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 py-[64px] lg:py-[80px]">
         <div className="relative w-full max-w-[1000px] aspect-[1078/595] mx-auto">
           <img
             src={worldMapSvg}
@@ -171,7 +81,6 @@ export function GlobalCoverageSection() {
             className="w-full h-full object-contain select-none pointer-events-none"
           />
 
-          {/* Subtle Curved Shipping Corridors & Active Route Highlight */}
           <svg
             viewBox="0 0 1078 595"
             fill="none"
@@ -216,7 +125,6 @@ export function GlobalCoverageSection() {
             })}
           </svg>
 
-          {/* Interactive Hub Pins */}
           {SHIPPING_HUBS.map((hub) => {
             const isActive = hub.id === activeHub.id;
             const isConnected = connectedHubIds.has(hub.id);
@@ -224,8 +132,8 @@ export function GlobalCoverageSection() {
               <button
                 key={hub.id}
                 type="button"
-                onClick={() => setActiveHubId(hub.id)}
-                onMouseEnter={() => setActiveHubId(hub.id)}
+                onClick={() => dispatch(setActiveHubId(hub.id))}
+                onMouseEnter={() => dispatch(setActiveHubId(hub.id))}
                 aria-label={`${hub.city} - ${hub.hubName}`}
                 style={{ left: `${hub.xPercent}%`, top: `${hub.yPercent}%` }}
                 className="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus:outline-none z-10"
@@ -245,12 +153,16 @@ export function GlobalCoverageSection() {
                 >
                   <span
                     className={`rounded-full bg-white flex items-center justify-center ${
-                      isActive ? 'size-[14px] sm:size-[16px]' : 'size-[10px] sm:size-[12px]'
+                      isActive
+                        ? 'size-[14px] sm:size-[16px]'
+                        : 'size-[10px] sm:size-[12px]'
                     }`}
                   >
                     <span
                       className={`rounded-full bg-[#F25C05] ${
-                        isActive ? 'size-[8px] sm:size-[9px]' : 'size-[5px] sm:size-[6px]'
+                        isActive
+                          ? 'size-[8px] sm:size-[9px]'
+                          : 'size-[5px] sm:size-[6px]'
                       }`}
                     />
                   </span>
@@ -259,7 +171,6 @@ export function GlobalCoverageSection() {
             );
           })}
 
-          {/* Active Hub Tooltip Card */}
           <div
             style={{
               left: `${Math.min(Math.max(activeHub.xPercent, 18), 82)}%`,
@@ -285,11 +196,69 @@ export function GlobalCoverageSection() {
                 </p>
               </div>
             </div>
-            {/* Downward pointer arrow */}
             <div className="w-3 h-3 bg-[#F25C05] rotate-45 mx-auto -mt-1.5 shadow-sm" />
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Clean Port Directory Table */}
+      <section className="w-full max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 pb-[72px] lg:pb-[96px]">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#141414]/10 mb-4">
+          <div className="flex flex-wrap gap-6">
+            {REGION_TABS.map((region) => {
+              const isSelected = hubRegionFilter === region;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => dispatch(setHubRegionFilter(region))}
+                  className={`pb-3.5 text-[15px] font-medium border-b-2 -mb-px transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-[#F25C05] text-[#141414] font-semibold'
+                      : 'border-transparent text-[#6F6F6F] hover:text-[#141414]'
+                  }`}
+                >
+                  {region}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="divide-y divide-[#141414]/10 border-b border-[#141414]/10">
+          {visibleHubs.map((hub) => {
+            const isActive = hub.id === activeHub.id;
+            return (
+              <button
+                key={hub.id}
+                type="button"
+                onClick={() => dispatch(setActiveHubId(hub.id))}
+                className={`w-full text-left py-5 px-4 -mx-4 rounded-[12px] grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-center transition-colors cursor-pointer ${
+                  isActive ? 'bg-[#FFF4EC]/80' : 'hover:bg-[#F5F5F5]/70'
+                }`}
+              >
+                <span className="sm:col-span-3 font-display text-[20px] leading-[26px] text-[#141414] flex items-center gap-2.5">
+                  <span
+                    className={`size-2.5 rounded-full shrink-0 ${
+                      isActive ? 'bg-[#F25C05]' : 'bg-[#141414]/25'
+                    }`}
+                  />
+                  {hub.city}
+                </span>
+                <span className="sm:col-span-3 text-[15px] font-medium text-[#141414]">
+                  {hub.hubName}
+                </span>
+                <span className="sm:col-span-3 text-[14.5px] text-[#454545]">
+                  {hub.detail}
+                </span>
+                <span className="sm:col-span-3 text-[14px] font-medium text-[#F25C05] sm:text-right">
+                  {hub.transitWindow}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+    </PageLayout>
   );
 }

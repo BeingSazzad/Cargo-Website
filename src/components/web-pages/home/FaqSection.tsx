@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { FAQ_ITEMS } from '../data/cargoData';
-import { ActionButton } from './ActionButton';
-import { SectionBadge } from './SectionBadge';
+import { FAQ_ITEMS } from '../../../Mockdata';
+import { ActionButton } from '../../ui/ActionButton';
+import { SectionHeader } from '../../ui/SectionHeader';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string>('track-shipment');
@@ -15,24 +15,26 @@ export function FaqSection() {
     >
       <div className="flex flex-col lg:flex-row items-start justify-between gap-[40px] lg:gap-[64px]">
         {/* Left Column: Badge + Headline + View More Toggle */}
-        <div className="w-full lg:w-[500px] shrink-0 flex flex-col items-start gap-[20px]">
-          <SectionBadge label="FAQS" />
-          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414]">
-            Got Questions?
-            <br />
-            Quick Answers
-          </h2>
-          <p className="text-[16px] leading-[24px] text-[#454545] max-w-[380px]">
-            Everything you need to know about shipping routes, customs papers,
-            and delivery schedules.
-          </p>
+        <SectionHeader
+          badge="FAQS"
+          className="w-full lg:w-[500px] shrink-0"
+          title={
+            <>
+              Got Questions?
+              <br />
+              Quick Answers
+            </>
+          }
+          description="Everything you need to know about shipping routes, customs papers, and delivery schedules."
+          descriptionClassName="max-w-[380px]"
+        >
           <div className="pt-1">
             <ActionButton
               label={showAll ? 'Show Less' : 'View More'}
               onClick={() => setShowAll((prev) => !prev)}
             />
           </div>
-        </div>
+        </SectionHeader>
 
         {/* Right Column: Side-by-Side Pill Accordion */}
         <div className="flex-1 flex flex-col gap-[14px]">

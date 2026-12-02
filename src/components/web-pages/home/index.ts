@@ -1,0 +1,10 @@
+export { AboutSection } from './AboutSection';
+export { BlogSection } from './BlogSection';
+export { FaqSection } from './FaqSection';
+export { GlobalCoverageSection } from './GlobalCoverageSection';
+export { HeroSection } from './HeroSection';
+export { HowItWorksSection } from './HowItWorksSection';
+export { PreFooterCta } from './PreFooterCta';
+export { ServicesSection } from './ServicesSection';
+export { TestimonialSection } from './TestimonialSection';
+export { WhyChooseUsSection } from './WhyChooseUsSection';

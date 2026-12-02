@@ -1,5 +1,5 @@
-import ctaFreighterFlight from '../assets/cta-freighter-flight.jpg';
-import { ActionButton } from './ActionButton';
+import ctaFreighterFlight from '../../../assets/cta-freighter-flight.jpg';
+import { ActionButton } from '../../ui/ActionButton';
 
 export function PreFooterCta() {
   return (

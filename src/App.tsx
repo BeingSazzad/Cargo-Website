@@ -1,49 +1,49 @@
-import { useState } from 'react';
-import { AboutSection } from './components/AboutSection';
-import { BlogSection } from './components/BlogSection';
-import { FaqSection } from './components/FaqSection';
-import { Footer } from './components/Footer';
-import { GlobalCoverageSection } from './components/GlobalCoverageSection';
-import { HeroSection } from './components/HeroSection';
-import { HowItWorksSection } from './components/HowItWorksSection';
-import { LogoCarousel } from './components/LogoCarousel';
-import { BlogModal, QuoteModal, VideoModal } from './components/Modals';
-import { PreFooterCta } from './components/PreFooterCta';
-import { ServicesSection } from './components/ServicesSection';
-import { TestimonialSection } from './components/TestimonialSection';
-import { WhyChooseUsSection } from './components/WhyChooseUsSection';
-import { type BlogPost } from './data/cargoData';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { PrivacyPolicyPage } from './app/(InfoPages)/PrivacyPolicyPage';
+import { TermsPage } from './app/(InfoPages)/TermsPage';
+import { AboutPage } from './app/(website)/AboutPage';
+import { BlogPage } from './app/(website)/BlogPage';
+import { ContactPage } from './app/(website)/ContactPage';
+import { CoveragePage } from './app/(website)/CoveragePage';
+import { FaqPage } from './app/(website)/FaqPage';
+import { HomePage } from './app/(website)/HomePage';
+import { ServicesPage } from './app/(website)/ServicesPage';
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
+}
 
 export function App() {
-  const [videoOpen, setVideoOpen] = useState(false);
-  const [quoteOpen, setQuoteOpen] = useState(false);
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
-
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#141414]">
-      <main className="flex-1">
-        <HeroSection
-          onPlayVideo={() => setVideoOpen(true)}
-          onOpenQuote={() => setQuoteOpen(true)}
-        />
-        <AboutSection />
-        <LogoCarousel />
-        <ServicesSection onPlayVideo={() => setVideoOpen(true)} />
-        <WhyChooseUsSection />
-        <GlobalCoverageSection />
-        <HowItWorksSection onOpenQuote={() => setQuoteOpen(true)} />
-        <TestimonialSection />
-        <FaqSection />
-        <BlogSection onSelectPost={(post) => setSelectedPost(post)} />
-        <PreFooterCta />
-      </main>
-
-      <Footer onOpenQuote={() => setQuoteOpen(true)} />
-
-      <VideoModal open={videoOpen} onClose={() => setVideoOpen(false)} />
-      <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
-      <BlogModal post={selectedPost} onClose={() => setSelectedPost(null)} />
-    </div>
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/coverage" element={<CoveragePage />} />
+        <Route path="/blog" element={<BlogPage />} />
+        <Route path="/faq" element={<FaqPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms-and-conditions" element={<TermsPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

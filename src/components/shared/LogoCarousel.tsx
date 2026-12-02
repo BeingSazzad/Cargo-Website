@@ -1,5 +1,5 @@
-import carouselFade from '../assets/carousel-fade.png';
-import { PARTNER_LOGOS } from '../data/cargoData';
+import carouselFade from '../../assets/carousel-fade.png';
+import { PARTNER_LOGOS } from '../../Mockdata';
 
 export function LogoCarousel() {
   return (

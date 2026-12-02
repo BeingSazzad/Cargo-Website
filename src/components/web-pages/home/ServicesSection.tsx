@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import iconMinusSvg from '../assets/icon-minus.svg';
-import iconPlusSvg from '../assets/icon-plus.svg';
-import playTriangleSvg from '../assets/play-triangle.svg';
-import serviceWorkersImg from '../assets/service-workers.jpg';
-import { SERVICE_ITEMS } from '../data/cargoData';
-import { SectionBadge } from './SectionBadge';
+import iconMinusSvg from '../../../assets/icon-minus.svg';
+import iconPlusSvg from '../../../assets/icon-plus.svg';
+import playTriangleSvg from '../../../assets/play-triangle.svg';
+import serviceWorkersImg from '../../../assets/service-workers.jpg';
+import { SERVICE_ITEMS } from '../../../Mockdata';
+import { SectionBadge } from '../../ui/SectionBadge';
 
 interface ServicesSectionProps {
   onPlayVideo: () => void;
@@ -47,7 +47,7 @@ export function ServicesSection({ onPlayVideo }: ServicesSectionProps) {
           {/* Left Accordion */}
           <div className="flex-1 lg:max-w-[640px]">
             <div className="flex flex-col">
-              {SERVICE_ITEMS.map((item) => {
+              {SERVICE_ITEMS.slice(0, 4).map((item) => {
                 const isOpen = openId === item.id;
                 return (
                   <div

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import worldMapSvg from '../assets/world-map.svg';
-import { SERVICE_ITEMS } from '../data/cargoData';
+import { Link } from 'react-router-dom';
+import worldMapSvg from '../../assets/world-map.svg';
+import { SERVICE_ITEMS } from '../../Mockdata';
 import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
@@ -8,16 +9,15 @@ interface FooterProps {
 }
 
 const COMPANY_LINKS = [
-  { label: 'About Us', href: '#about' },
-  { label: 'Coverage', href: '#coverage' },
-  { label: 'Blog', href: '#blog' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'About Us', to: '/about' },
+  { label: 'Coverage', to: '/coverage' },
+  { label: 'Blog', to: '/blog' },
+  { label: 'FAQ', to: '/faq' },
 ];
 
 export function Footer({ onOpenQuote }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
-  const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(null);
 
   const handleSubscribe = (e: FormEvent) => {
     e.preventDefault();
@@ -36,7 +36,6 @@ export function Footer({ onOpenQuote }: FooterProps) {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-0 overflow-hidden"
       >
-        {/* Subtle top edge highlight & warm ambient bounce beneath PreFooter CTA */}
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/12 to-transparent" />
         <div
           className="absolute inset-x-0 top-0 h-[280px]"
@@ -46,7 +45,6 @@ export function Footer({ onOpenQuote }: FooterProps) {
           }}
         />
 
-        {/* Radial-masked faded world map continents with strong downward fade */}
         <div
           className="absolute inset-x-0 top-[24px] bottom-0 flex items-start justify-center"
           style={{
@@ -69,9 +67,9 @@ export function Footer({ onOpenQuote }: FooterProps) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-[40px] lg:gap-[32px]">
           {/* Column 1: Brand + Tagline */}
           <div className="lg:col-span-4 flex flex-col gap-5">
-            <a href="#home" aria-label="Nexport Home" className="inline-block w-fit">
+            <Link to="/" aria-label="Nexport Home" className="inline-block w-fit">
               <BrandLogo variant="light" size="sm" />
-            </a>
+            </Link>
             <p className="text-[14.5px] leading-[22px] text-white/70 max-w-[260px]">
               The faster, easier way to book and manage your global shipments.
             </p>
@@ -85,42 +83,50 @@ export function Footer({ onOpenQuote }: FooterProps) {
             <ul className="flex flex-col gap-3">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.to}
                     className="text-[14.5px] leading-[22px] text-white/75 hover:text-[#F25C05] transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  to="/contact"
+                  className="text-[14.5px] leading-[22px] text-white/75 hover:text-[#F25C05] transition-colors"
+                >
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Services */}
+          <div className="lg:col-span-3 flex flex-col gap-5">
+            <h2 className="font-display text-[22px] leading-none tracking-[-0.02em] text-white">
+              Services
+            </h2>
+            <ul className="flex flex-col gap-3">
+              {SERVICE_ITEMS.slice(0, 4).map((service) => (
+                <li key={service.id}>
+                  <Link
+                    to="/services"
+                    className="text-[14.5px] leading-[22px] text-white/75 hover:text-[#F25C05] transition-colors"
+                  >
+                    {service.title}
+                  </Link>
                 </li>
               ))}
               <li>
                 <button
                   type="button"
                   onClick={onOpenQuote}
-                  className="text-[14.5px] leading-[22px] text-white/75 hover:text-[#F25C05] transition-colors cursor-pointer"
+                  className="text-[14.5px] leading-[22px] text-[#FF7E2E] hover:text-white transition-colors cursor-pointer"
                 >
-                  Contact Us
+                  Request a Quote →
                 </button>
               </li>
-            </ul>
-          </div>
-
-          {/* Column 3: Services (matches SERVICE_ITEMS 1:1) */}
-          <div className="lg:col-span-3 flex flex-col gap-5">
-            <h2 className="font-display text-[22px] leading-none tracking-[-0.02em] text-white">
-              Services
-            </h2>
-            <ul className="flex flex-col gap-3">
-              {SERVICE_ITEMS.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href="#services"
-                    className="text-[14.5px] leading-[22px] text-white/75 hover:text-[#F25C05] transition-colors"
-                  >
-                    {service.title}
-                  </a>
-                </li>
-              ))}
             </ul>
           </div>
 
@@ -180,10 +186,11 @@ export function Footer({ onOpenQuote }: FooterProps) {
               </form>
             )}
 
-            {/* Circular Social Icons */}
             <div className="flex items-center gap-3 pt-1">
               <a
-                href="#home"
+                href="https://x.com"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="Nexport on X"
                 className="size-[40px] rounded-full border border-[#F25C05] text-[#F25C05] hover:bg-[#F25C05] hover:text-white flex items-center justify-center transition-colors"
               >
@@ -193,7 +200,9 @@ export function Footer({ onOpenQuote }: FooterProps) {
               </a>
 
               <a
-                href="#home"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="Nexport on Instagram"
                 className="size-[40px] rounded-full border border-white/30 text-white hover:border-[#F25C05] hover:text-[#F25C05] flex items-center justify-center transition-colors"
               >
@@ -215,7 +224,9 @@ export function Footer({ onOpenQuote }: FooterProps) {
               </a>
 
               <a
-                href="#home"
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="Nexport on LinkedIn"
                 className="size-[40px] rounded-full border border-white/30 text-white hover:border-[#F25C05] hover:text-[#F25C05] flex items-center justify-center transition-colors"
               >
@@ -225,7 +236,9 @@ export function Footer({ onOpenQuote }: FooterProps) {
               </a>
 
               <a
-                href="#home"
+                href="https://facebook.com"
+                target="_blank"
+                rel="noreferrer"
                 aria-label="Nexport on Facebook"
                 className="size-[40px] rounded-full border border-white/30 text-white hover:border-[#F25C05] hover:text-[#F25C05] flex items-center justify-center transition-colors"
               >
@@ -265,64 +278,15 @@ export function Footer({ onOpenQuote }: FooterProps) {
         <div className="mt-5 sm:mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13.5px] text-white/65">
           <p>© 2026 Nexport. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a
-              href="#privacy-policy"
-              onClick={(e) => {
-                e.preventDefault();
-                setLegalDoc('privacy');
-              }}
-              className="hover:text-white transition-colors"
-            >
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
-            </a>
-            <a
-              href="#terms-and-conditions"
-              onClick={(e) => {
-                e.preventDefault();
-                setLegalDoc('terms');
-              }}
-              className="hover:text-white transition-colors"
-            >
+            </Link>
+            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">
               Terms &amp; Conditions
-            </a>
+            </Link>
           </div>
         </div>
       </div>
-
-      {/* Lightweight Preview Modal for Upcoming Legal Pages */}
-      {legalDoc && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={legalDoc === 'privacy' ? 'Privacy Policy' : 'Terms and Conditions'}
-          onClick={() => setLegalDoc(null)}
-        >
-          <div
-            className="bg-white rounded-[20px] max-w-[480px] w-full p-6 sm:p-8 shadow-2xl text-[#141414]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-display text-[28px] leading-none">
-                {legalDoc === 'privacy' ? 'Privacy Policy' : 'Terms & Conditions'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setLegalDoc(null)}
-                aria-label="Close modal"
-                className="size-9 rounded-full bg-[#F5F5F5] hover:bg-[#EBEBEB] flex items-center justify-center cursor-pointer transition-colors"
-              >
-                ✕
-              </button>
-            </div>
-            <p className="text-[15px] leading-[24px] text-[#454545]">
-              {legalDoc === 'privacy'
-                ? 'Dedicated Privacy Policy page coming soon. Any contact or quote details submitted on Nexport are used only to prepare your shipping rates and reply to your inquiry.'
-                : 'Dedicated Terms & Conditions page coming soon. Shipping schedules, customs clearance, and container rates depend on origin, destination port rules, and cargo weight.'}
-            </p>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }

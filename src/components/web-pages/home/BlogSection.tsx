@@ -1,7 +1,8 @@
-import calendarSvg from '../assets/calendar.svg';
-import { BLOG_POSTS, type BlogPost } from '../data/cargoData';
-import { ActionButton } from './ActionButton';
-import { SectionBadge } from './SectionBadge';
+import calendarSvg from '../../../assets/calendar.svg';
+import { BLOG_POSTS } from '../../../Mockdata';
+import type { BlogPost } from '../../../types/cargo';
+import { ActionButton } from '../../ui/ActionButton';
+import { SectionHeader } from '../../ui/SectionHeader';
 
 interface BlogSectionProps {
   onSelectPost: (post: BlogPost) => void;
@@ -15,18 +16,22 @@ export function BlogSection({ onSelectPost }: BlogSectionProps) {
     >
       <div className="flex flex-col gap-[40px]">
         {/* Centered Header */}
-        <div className="flex flex-col items-center text-center gap-[20px]">
-          <SectionBadge label="BLOG" centered />
-          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414] max-w-[740px]">
-            Simple Guides For
-            <br />
-            Shippers
-          </h2>
-        </div>
+        <SectionHeader
+          badge="BLOG"
+          align="center"
+          titleClassName="max-w-[740px]"
+          title={
+            <>
+              Simple Guides For
+              <br />
+              Shippers
+            </>
+          }
+        />
 
         {/* Compact 3-Card Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[26px]">
-          {BLOG_POSTS.map((post) => (
+          {BLOG_POSTS.slice(0, 3).map((post) => (
             <article
               key={post.id}
               className="bg-[#F5F5F5] rounded-[20px] p-[16px] border border-black/5 hover:border-[#F25C05]/35 hover:shadow-md transition-all flex flex-col gap-[16px]"

@@ -1,11 +1,11 @@
-import aboutAvatar1 from '../assets/about-avatar-1.png';
-import aboutAvatar2 from '../assets/about-avatar-2.png';
-import aboutCoordinator from '../assets/about-coordinator.png';
-import aboutPlusBadgeSvg from '../assets/about-plus-badge.svg';
-import aboutPortTruck from '../assets/about-port-truck.jpg';
-import iconSupplyChainSvg from '../assets/icon-supply-chain.svg';
-import { ActionButton } from './ActionButton';
-import { SectionBadge } from './SectionBadge';
+import aboutAvatar1 from '../../../assets/about-avatar-1.png';
+import aboutAvatar2 from '../../../assets/about-avatar-2.png';
+import aboutCoordinator from '../../../assets/about-coordinator.png';
+import aboutPlusBadgeSvg from '../../../assets/about-plus-badge.svg';
+import aboutPortTruck from '../../../assets/about-port-truck.jpg';
+import iconSupplyChainSvg from '../../../assets/icon-supply-chain.svg';
+import { ActionButton } from '../../ui/ActionButton';
+import { SectionBadge } from '../../ui/SectionBadge';
 
 export function AboutSection() {
   return (
@@ -28,7 +28,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Bottom Row: Port Truck + Supply Chain Card + Avatars + Warehouse */}
+        {/* Bottom Row: Port Truck + Supply Chain Card + Avatars + Coordinator */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-end gap-[32px] lg:gap-[20px] pt-[12px] lg:pt-0">
           {/* Left Pair */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-[28px] xl:gap-[50px] lg:w-[727.27px] shrink-0">

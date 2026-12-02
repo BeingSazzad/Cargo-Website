@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import aboutPortTruck from '../assets/about-port-truck.jpg';
-import serviceWorkersImg from '../assets/service-workers.jpg';
-import whyChoosePort from '../assets/why-choose-port.jpg';
-import { HOW_IT_WORKS_STEPS } from '../data/cargoData';
-import { ActionButton } from './ActionButton';
-import { SectionBadge } from './SectionBadge';
+import aboutPortTruck from '../../../assets/about-port-truck.jpg';
+import serviceWorkersImg from '../../../assets/service-workers.jpg';
+import whyChoosePort from '../../../assets/why-choose-port.jpg';
+import { HOW_IT_WORKS_STEPS } from '../../../Mockdata';
+import { ActionButton } from '../../ui/ActionButton';
+import { SectionHeader } from '../../ui/SectionHeader';
 
 interface HowItWorksSectionProps {
   onOpenQuote: () => void;
@@ -38,24 +38,23 @@ export function HowItWorksSection({ onOpenQuote }: HowItWorksSectionProps) {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Editorial Anchor + Primary CTA */}
-        <div className="lg:col-span-5 flex flex-col items-start gap-[20px]">
-          <SectionBadge label="HOW IT WORKS" />
-
-          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414]">
-            From Quote
-            <br />
-            To Delivery
-          </h2>
-
-          <p className="text-[16px] leading-[24px] text-[#454545] max-w-[400px]">
-            Three clear steps from your first quote request to final warehouse
-            delivery.
-          </p>
-
+        <SectionHeader
+          badge="HOW IT WORKS"
+          className="lg:col-span-5"
+          title={
+            <>
+              From Quote
+              <br />
+              To Delivery
+            </>
+          }
+          description="Three clear steps from your first quote request to final warehouse delivery."
+          descriptionClassName="max-w-[400px]"
+        >
           <div className="pt-2">
             <ActionButton label="Get a Quote" onClick={onOpenQuote} />
           </div>
-        </div>
+        </SectionHeader>
 
         {/* Right Editorial Ledger with Hover Image Reveal & Micro-Animations */}
         <ol className="lg:col-span-7 border-t border-[#141414]/10">

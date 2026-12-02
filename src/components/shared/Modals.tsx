@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import heroCardThumb from '../assets/hero-card-thumb.jpg';
-import { type BlogPost } from '../data/cargoData';
-import { ActionButton } from './ActionButton';
+import heroCardThumb from '../../assets/hero-card-thumb.jpg';
+import type { BlogPost } from '../../types/cargo';
+import { ActionButton } from '../ui/ActionButton';
 
 interface VideoModalProps {
   open: boolean;

@@ -1,7 +1,9 @@
-import starFillSvg from '../assets/star-fill.svg';
-import testimonialCenter from '../assets/testimonial-center.jpg';
-import { TESTIMONIALS, type TestimonialItem } from '../data/cargoData';
-import { SectionBadge } from './SectionBadge';
+import starFillSvg from '../../../assets/star-fill.svg';
+import testimonialCenter from '../../../assets/testimonial-center.jpg';
+import { TESTIMONIALS } from '../../../Mockdata';
+import type { TestimonialItem } from '../../../types/cargo';
+import { SectionHeader } from '../../ui/SectionHeader';
+import { StarRating } from '../../ui/StarRating';
 
 function ReviewCard({ item }: { item: TestimonialItem }) {
   return (
@@ -47,21 +49,7 @@ function ReviewCard({ item }: { item: TestimonialItem }) {
           </div>
         </div>
 
-        <div
-          aria-label={`${item.rating} out of 5 stars`}
-          className="inline-flex items-center gap-1 shrink-0"
-        >
-          {Array.from({ length: 5 }).map((_, starIndex) => (
-            <img
-              key={starIndex}
-              src={starFillSvg}
-              alt=""
-              width={14}
-              height={14}
-              className="size-[14px]"
-            />
-          ))}
-        </div>
+        <StarRating label={`${item.rating} out of 5 stars`} />
       </div>
     </article>
   );
@@ -78,12 +66,11 @@ export function TestimonialSection() {
     >
       <div className="max-w-[1300px] mx-auto px-5 sm:px-8 xl:px-0 flex flex-col gap-[40px] lg:gap-[48px]">
         {/* Centered Header */}
-        <div className="flex flex-col items-center text-center gap-[20px]">
-          <SectionBadge label="TESTIMONIAL" centered />
-          <h2 className="font-display text-[44px] leading-[48px] sm:text-[54px] sm:leading-[58px] lg:text-[64px] lg:leading-[70px] tracking-[-0.02em] text-[#141414]">
-            What Customers Say
-          </h2>
-        </div>
+        <SectionHeader
+          badge="TESTIMONIAL"
+          align="center"
+          title="What Customers Say"
+        />
 
         {/* 3-Column Bento Grid: 2 Reviews Left | Tall Focal Card Center | 2 Reviews Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-stretch">
@@ -94,7 +81,7 @@ export function TestimonialSection() {
             ))}
           </div>
 
-            {/* Center Focal Card Wrapper */}
+          {/* Center Focal Card Wrapper */}
           <div className="lg:col-span-4 relative rounded-[24px] overflow-hidden min-h-[420px] lg:min-h-full bg-[#141414] shadow-lg group">
             <img
               src={testimonialCenter}
@@ -130,21 +117,7 @@ export function TestimonialSection() {
                   </span>
                 </div>
 
-                <div
-                  className="flex items-center gap-1"
-                  aria-label="Rated 4.8 out of 5 stars"
-                >
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <img
-                      key={star}
-                      src={starFillSvg}
-                      alt=""
-                      width={14}
-                      height={14}
-                      className="size-[14px]"
-                    />
-                  ))}
-                </div>
+                <StarRating label="Rated 4.8 out of 5 stars" />
               </div>
             </div>
           </div>

@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import heroMainImg from '../assets/Hero image.png';
-import testimonialSlide3 from '../assets/testimonial-slide-3.jpg';
-import { ActionButton } from './ActionButton';
-import { BrandLogo } from './BrandLogo';
+import { Link } from 'react-router-dom';
+import heroMainImg from '../../../assets/Hero image.png';
+import testimonialSlide3 from '../../../assets/testimonial-slide-3.jpg';
+import { BrandLogo } from '../../layout/BrandLogo';
+import { ActionButton } from '../../ui/ActionButton';
 
 interface HeroSectionProps {
   onPlayVideo: () => void;
@@ -10,11 +11,11 @@ interface HeroSectionProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#home', active: true },
-  { label: 'About Us', href: '#about', active: false },
-  { label: 'Services', href: '#services', active: false },
-  { label: 'Coverage', href: '#coverage', active: false },
-  { label: 'FAQ', href: '#faq', active: false },
+  { label: 'Home', to: '/', active: true },
+  { label: 'About Us', to: '/about', active: false },
+  { label: 'Services', to: '/services', active: false },
+  { label: 'Coverage', to: '/coverage', active: false },
+  { label: 'FAQ', to: '/faq', active: false },
 ];
 
 export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
@@ -57,9 +58,9 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
               className="hidden lg:flex items-center gap-8"
             >
               {NAV_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
+                <Link
+                  key={item.to}
+                  to={item.to}
                   className={`text-[14.5px] leading-none transition-colors ${
                     item.active
                       ? 'text-white font-semibold'
@@ -67,14 +68,14 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
             {/* Right Design-System Action Button + Mobile Toggle */}
             <div className="flex items-center gap-3">
               <div className="hidden sm:block">
-                <ActionButton label="Contact Us" href="#footer-contact" />
+                <ActionButton label="Contact Us" to="/contact" />
               </div>
 
               <button
@@ -109,24 +110,24 @@ export function HeroSection({ onPlayVideo, onOpenQuote }: HeroSectionProps) {
             <div className="lg:hidden mt-3 bg-[#141414]/92 backdrop-blur-md border border-white/15 rounded-[18px] p-3">
               <ul className="flex flex-col gap-1">
                 {NAV_LINKS.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
                       onClick={() => setMobileMenuOpen(false)}
                       className="block px-4 py-2.5 rounded-xl text-[15px] text-white hover:bg-white/10"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
                 <li>
-                  <a
-                    href="#footer-contact"
+                  <Link
+                    to="/contact"
                     onClick={() => setMobileMenuOpen(false)}
                     className="block px-4 py-2.5 rounded-xl text-[15px] text-white hover:bg-white/10"
                   >
                     Contact Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <button
